@@ -394,10 +394,66 @@
   </section>
 
   <!-- ========================================== -->
-  <!-- 6. SECCIÓN COMERCIAL: DE LOS USADOS A 0KM  -->
+  <!-- 6. SECCIÓN COMERCIAL: BANCO NACIÓN Y 0KM   -->
   <!-- ========================================== -->
-  <section id="info-0km-section" class="bg-white border-t border-slate-200/80 py-14 sm:py-20 mt-6">
+  <section id="info-0km-section" class="bg-white border-t border-slate-200/80 py-12 sm:py-16 mt-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-14 sm:space-y-16">
+
+      <!-- 6.0 BANNER / HERO DESTACADO: CONVENIO BANCO NACIÓN (TASA 0%) -->
+      <div class="rounded-3xl overflow-hidden bg-slate-950 shadow-2xl border border-slate-200/80 group">
+        
+        <!-- Imagen Hero Completa (sin tapar logo Banco Nación ni los 5 vehículos) -->
+        <div class="relative w-full aspect-[16/9] max-h-[540px] bg-slate-900 overflow-hidden">
+          <img 
+            src="assets/0km/banner-banco-nacion.jpg" 
+            alt="Convenio exclusivo Banco Nación para vehículos 0KM en Budaner Automotores" 
+            loading="lazy" 
+            decoding="async"
+            class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+          />
+          <!-- Sutil degradado inferior para unir la foto con la barra hero -->
+          <div class="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent pointer-events-none"></div>
+          
+          <!-- Etiqueta flotante superior izquierda -->
+          <div class="absolute top-3 left-3 sm:top-5 sm:left-5">
+            <span class="inline-flex items-center gap-1.5 bg-[#0B5D7A]/95 backdrop-blur-md text-white text-[10px] sm:text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-lg border border-white/20">
+              <span class="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
+              Convenio Oficial • Clientes Banco Nación
+            </span>
+          </div>
+        </div>
+
+        <!-- Barra Hero de Propuesta de Valor y CTA WhatsApp -->
+        <div class="p-6 sm:p-8 lg:p-10 bg-gradient-to-r from-slate-950 via-[#082433] to-slate-950 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-[#38bdf8] text-[11px] font-black uppercase tracking-widest mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-[#0095C8]/25 border border-[#38bdf8]/30">TASA 0%</span>
+              <span>Financiación Exclusiva 0KM</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black font-heading text-white tracking-tight leading-tight mb-2.5">
+              Financiá tu 0KM a <span class="text-[#38bdf8]">Tasa 0%</span> con Banco Nación
+            </h2>
+            <p class="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed">
+              Si sos cliente de <strong class="text-white">Banco Nación</strong>, accedé a convenios exclusivos para retirar tu 0KM en Budaner Automotores con financiación preferencial, gestión ágil y la posibilidad de entregar tu auto o moto usada como anticipo.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+            <a 
+              href="https://api.whatsapp.com/send?phone=543856175327&text=Hola%20Budaner%20Automotores!%20Soy%20cliente%20de%20Banco%20Naci%C3%B3n%20y%20quiero%20consultar%20por%20la%20financiaci%C3%B3n%20exclusiva%20a%20Tasa%200%25%20para%20sacar%20un%200KM." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[#0095C8] hover:bg-[#0077A0] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl active:scale-95 transition-all whitespace-nowrap"
+            >
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              <span>Consultar Convenio Banco Nación</span>
+            </a>
+            <span class="text-[11px] text-slate-400 font-medium text-center lg:text-right">
+              Respuesta inmediata • Simulación sin compromiso
+            </span>
+          </div>
+        </div>
+      </div>
 
       <!-- 6.1 Encabezado y 3 Pilares Comerciales -->
       <div>
