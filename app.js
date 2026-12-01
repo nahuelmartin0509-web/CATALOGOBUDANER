@@ -20,6 +20,7 @@ const GOOGLE_REVIEWS = [
 let VEHICLES = [];
 let loadError = "";
 let loaded = false;
+let isSyncingMore = false;
 let currentLimit = 8;
 let modalVehicle = null;
 let filterState = { search: "", brand: "all", body: "all", year: "all", sort: "featured" };
@@ -31,7 +32,8 @@ function esc(s) {
 
 // Solo se copian campos públicos conocidos (whitelist).
 function normalizeVehicle(id, d) {
-  const created = d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : 0;
+  const created = d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : (Number(d.createdAt) || 0);
+  const updated = d.updatedAt && d.updatedAt.toMillis ? d.updatedAt.toMillis() : (Number(d.updatedAt) || created);
   return {
     id,
     brand: d.brand || "",
@@ -47,17 +49,35 @@ function normalizeVehicle(id, d) {
     status: d.status || "apto",
     features: Array.isArray(d.features) ? d.features : [],
     photos: Array.isArray(d.imagenes) ? d.imagenes : (Array.isArray(d.photos) ? d.photos : []),
-    createdAt: created
+    createdAt: created,
+    updatedAt: updated
   };
 }
 
-function setVehicles(list, error) {
-  // Evitar re-renderizado innecesario si los datos no cambiaron (previene parpadeo)
-  const isSame = VEHICLES.length === list.length && VEHICLES.every((v, i) => v.id === list[i].id && v.updatedAt === list[i].updatedAt);
-  if (loaded && isSame && !error) return;
+function vehicleSig(v) {
+  return [v.id, v.status, v.updatedAt, v.photos.length, v.brand, v.model, v.version, v.year, v.km].join("|");
+}
+
+function resetLoadingState() {
+  loaded = false;
+  loadError = "";
+  isSyncingMore = false;
+  renderCatalog();
+}
+
+function setVehicles(list, error, opts) {
+  const nextPartial = Boolean(opts && opts.partial);
+  // Comparación real por contenido/estado (evita parpadeo sin perder cambios de estado o fotos)
+  const isSame = loaded &&
+    isSyncingMore === nextPartial &&
+    (loadError || "") === (error || "") &&
+    VEHICLES.length === list.length &&
+    VEHICLES.every((v, i) => vehicleSig(v) === vehicleSig(list[i]));
+  if (isSame) return;
 
   VEHICLES = list;
   loadError = error || "";
+  isSyncingMore = nextPartial;
   loaded = true;
   refreshFilterOptions();
   renderCatalog();
@@ -103,7 +123,7 @@ const PLACEHOLDER = `<div class="w-full h-full flex items-center justify-center 
 // ---------- Tarjeta ----------
 function createVehicleCard(v) {
   const img = v.photos[0]
-    ? `<img src="${esc(v.photos[0])}" alt="${esc(vTitle(v))}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>`
+    ? `<img src="${esc(v.photos[0])}" alt="${esc(vTitle(v))}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async"/>`
     : PLACEHOLDER;
   return `
     <article class="vehicle-card bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
@@ -187,23 +207,57 @@ function renderCatalog() {
   const noResultsEl = document.getElementById("no-results");
   const noTitle = document.getElementById("no-results-title");
   const noText = document.getElementById("no-results-text");
+  const noBtn = document.getElementById("no-results-btn");
 
   if (!loaded) {
-    container.innerHTML = Array(4).fill('<div class="rounded-2xl bg-slate-200/70 animate-pulse h-64"></div>').join("");
+    const skCount = window.innerWidth >= 1024 ? 8 : 4;
+    container.innerHTML = Array(skCount).fill(
+      '<div class="rounded-2xl bg-white border border-slate-200/80 overflow-hidden shadow-xs">' +
+        '<div class="h-36 sm:h-48 md:h-52 bg-slate-200/70 animate-pulse"></div>' +
+        '<div class="p-3 sm:p-4 space-y-2.5">' +
+          '<div class="h-4 bg-slate-200/80 rounded-lg w-3/4 animate-pulse"></div>' +
+          '<div class="h-3 bg-slate-100 rounded-lg w-1/2 animate-pulse"></div>' +
+          '<div class="h-9 bg-slate-200/70 rounded-xl w-full mt-3 animate-pulse"></div>' +
+        '</div>' +
+      '</div>'
+    ).join("");
+    if (countEl) countEl.textContent = "Cargando unidades...";
+    noResultsEl.classList.add("hidden");
     loadMoreBtn.classList.add("hidden");
     return;
   }
 
   const filtered = getFilteredVehicles();
   const visible = filtered.slice(0, currentLimit);
-  countEl.textContent = `Mostrando ${visible.length} de ${filtered.length} unidades`;
+  countEl.textContent = isSyncingMore && filtered.length > 0
+    ? `Mostrando ${visible.length} de ${filtered.length} unidades • Actualizando stock...`
+    : `Mostrando ${visible.length} de ${filtered.length} unidades`;
 
   if (filtered.length === 0) {
     container.innerHTML = "";
     noResultsEl.classList.remove("hidden");
-    if (loadError) { noTitle.textContent = "Error de conexión"; noText.textContent = loadError; }
-    else if (VEHICLES.length === 0) { noTitle.textContent = "Próximamente nuevas unidades"; noText.textContent = "Estamos actualizando el catálogo. Consultanos por WhatsApp qué modelo buscás."; }
-    else { noTitle.textContent = "No encontramos unidades con esos filtros"; noText.textContent = "Probá cambiando los criterios o consultanos por WhatsApp qué modelo buscás."; }
+    if (loadError) {
+      noTitle.textContent = "Error de conexión";
+      noText.textContent = loadError;
+      if (noBtn) {
+        noBtn.textContent = "Reintentar carga";
+        noBtn.onclick = function () { if (typeof reloadCatalog === "function") reloadCatalog(); };
+      }
+    } else if (VEHICLES.length === 0) {
+      noTitle.textContent = "Próximamente nuevas unidades";
+      noText.textContent = "Estamos actualizando el catálogo. Consultanos por WhatsApp qué modelo buscás.";
+      if (noBtn) {
+        noBtn.textContent = "Actualizar Catálogo";
+        noBtn.onclick = function () { if (typeof reloadCatalog === "function") reloadCatalog(); };
+      }
+    } else {
+      noTitle.textContent = "No encontramos unidades con esos filtros";
+      noText.textContent = "Probá cambiando los criterios o consultanos por WhatsApp qué modelo buscás.";
+      if (noBtn) {
+        noBtn.textContent = "Ver Todos los Vehículos";
+        noBtn.onclick = resetFilters;
+      }
+    }
     loadMoreBtn.classList.add("hidden");
     return;
   }

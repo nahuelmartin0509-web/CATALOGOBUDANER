@@ -11,6 +11,23 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
+// Mejora la estabilidad en redes móviles / Wi-Fi con proxies y permite caché local amplio
+try {
+  db.settings({
+    experimentalAutoDetectLongPolling: true,
+    cacheSizeBytes: firebase.firestore.CACHE_SIZE_UNLIMITED
+  });
+} catch (e) {
+  console.warn("Firestore settings:", e);
+}
+
+// Caché persistente en IndexedDB: visitas repetidas cargan al instante sin re-descargar todas las fotos
+const dbPersistenceReady = db.enablePersistence({ synchronizeTabs: true }).catch(function (err) {
+  if (err && err.code !== "failed-precondition" && err.code !== "unimplemented") {
+    console.warn("Firestore persistence:", err.code || err);
+  }
+});
+
 /*
  * Modelo de datos:
  *  - vehicles/{id}          -> datos PÚBLICOS (los lee el catálogo).
