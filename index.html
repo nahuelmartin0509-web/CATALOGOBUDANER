@@ -87,10 +87,10 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
         <a href="#catalogo-section" class="hover:text-[#0284c7] transition-colors">Catálogo</a>
         
-        <!-- Enlace 0KM con badge BETA -->
+        <!-- Enlace 0KM -->
         <a href="0km.html" class="hover:text-[#0095C8] transition-colors flex items-center gap-1.5 font-bold">
           <span>0KM</span>
-          <span class="bg-[#0095C8]/10 text-[#0095C8] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#0095C8]/30 tracking-wider">BETA</span>
+          <span class="bg-[#0095C8]/10 text-[#0095C8] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#0095C8]/30 tracking-wider">NUEVO</span>
         </a>
 
         <a href="#ultimas-entregas-section" class="hover:text-[#0284c7] transition-colors">Entregas</a>
@@ -100,7 +100,17 @@
       </nav>
 
       <!-- Action Buttons & Socials Header -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 sm:gap-3">
+        <!-- Acceso directo 0KM en Móvil -->
+        <a 
+          href="0km.html" 
+          class="md:hidden bg-[#0095C8] hover:bg-[#0077A0] text-white font-extrabold text-xs px-3 py-2 rounded-xl flex items-center gap-1 shadow-sm active:scale-95 transition-all"
+          title="Explorar Catálogo Oficial 0KM"
+        >
+          <span>0KM</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </a>
+
         <!-- Social Icons (Mobile & Desktop) -->
         <a 
           href="https://www.instagram.com/budanerautomotores/" 
@@ -401,6 +411,84 @@
     </div>
 
   </main>
+
+  <!-- ========================================== -->
+  <!-- 5.5 SECCIÓN DESTACADA: ¿BUSCAS UN 0KM?     -->
+  <!-- ========================================== -->
+  <section id="buscas-0km-section" class="py-10 sm:py-14 bg-white border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="relative rounded-3xl overflow-hidden bg-slate-950 shadow-2xl border border-slate-200/70 group lg:min-h-[430px] lg:flex lg:items-center">
+        
+        <!-- Imagen Panorámica 0KM -->
+        <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] lg:aspect-auto lg:absolute lg:inset-0 lg:h-full overflow-hidden">
+          <img 
+            src="assets/0km/banner0km.png" 
+            alt="Catálogo Oficial de Vehículos 0KM Budaner Automotores" 
+            loading="lazy" 
+            decoding="async"
+            class="w-full h-full object-cover object-[65%_center] lg:object-right group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+          />
+          <!-- Degradado móvil (inferior) para transición limpia al texto -->
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent lg:hidden"></div>
+          <!-- Degradado escritorio (izquierdo) para mantener la flota 0KM despejada a la derecha -->
+          <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 via-45% to-transparent"></div>
+        </div>
+
+        <!-- Contenido y Copy Promocional -->
+        <div class="relative z-10 p-6 sm:p-8 lg:p-12 lg:max-w-xl text-left">
+          <div class="inline-flex items-center gap-1.5 bg-[#0095C8]/20 text-[#38bdf8] text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-3 border border-[#38bdf8]/30 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse"></span>
+            Catálogo Oficial 0KM
+          </div>
+
+          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black font-heading text-white tracking-tight leading-tight mb-3">
+            ¿BUSCAS UN <span class="text-[#38bdf8]">0KM?</span>
+          </h2>
+
+          <p class="text-xs sm:text-sm lg:text-base text-slate-200 leading-relaxed font-medium mb-5">
+            Estrená tu próximo vehículo con el respaldo y la transparencia de Budaner Automotores. Explorá nuestro catálogo oficial 0KM de Chevrolet, Peugeot y Fiat, elegí tu color favorito, compará versiones y consultá financiación a tu medida con toma de usados.
+          </p>
+
+          <!-- Píldoras de confianza -->
+          <div class="flex flex-wrap items-center gap-2 mb-6 text-[11px] sm:text-xs font-bold text-slate-100">
+            <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1 rounded-full backdrop-blur-sm">
+              <svg class="w-3.5 h-3.5 text-[#38bdf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Garantía Oficial
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1 rounded-full backdrop-blur-sm">
+              <svg class="w-3.5 h-3.5 text-[#38bdf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Colores y Versiones
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1 rounded-full backdrop-blur-sm">
+              <svg class="w-3.5 h-3.5 text-[#38bdf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Financiación y Permuta
+            </span>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a 
+              href="0km.html" 
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0095C8] hover:bg-[#0077A0] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl active:scale-95 transition-all"
+            >
+              <span>Explorar Catálogo 0KM</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+
+            <a 
+              href="https://wa.link/7t95da" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-sm active:scale-95 transition-all"
+            >
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <!-- ========================================== -->
   <!-- 6. SECCIÓN ÚLTIMAS ENTREGAS               -->
@@ -747,7 +835,7 @@
           <h4 class="text-xs uppercase font-extrabold text-white tracking-wider mb-3">Navegación</h4>
           <ul class="space-y-2">
             <li><a href="#catalogo-section" class="hover:text-white transition-colors">Catálogo de Unidades</a></li>
-            <li><a href="0km.html" class="hover:text-white transition-colors flex items-center gap-1.5 font-bold">Catálogo Oficial 0KM <span class="bg-[#0095C8]/20 text-[#38bdf8] text-[9px] px-1 py-0.2 rounded">BETA</span></a></li>
+            <li><a href="0km.html" class="hover:text-white transition-colors flex items-center gap-1.5 font-bold">Catálogo Oficial 0KM <span class="bg-[#0095C8]/20 text-[#38bdf8] text-[9px] px-1.5 py-0.5 rounded">NUEVO</span></a></li>
             <li><a href="#ultimas-entregas-section" class="hover:text-white transition-colors">Últimas Entregas</a></li>
             <li><a href="#financiacion-section" class="hover:text-white transition-colors">Planes de Financiación</a></li>
             <li><a href="#reviews-section" class="hover:text-white transition-colors">Opiniones de Clientes</a></li>

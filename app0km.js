@@ -12,44 +12,7 @@ let activeColor = null;
 let activeVersion = null;
 
 // ==========================================
-// 1. AUTENTICACIÓN BETA (SESSIONSTORAGE)
-// ==========================================
-function checkBetaAuth() {
-  const isAuth = sessionStorage.getItem("budaner_0km_auth") === "true";
-  const modal = document.getElementById("beta-auth-modal");
-  if (!modal) return;
-
-  if (isAuth) {
-    modal.classList.add("hidden");
-    document.body.style.overflow = "auto";
-  } else {
-    modal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-  }
-}
-
-function setupAuthEvents() {
-  const form = document.getElementById("beta-login-form");
-  const err = document.getElementById("beta-error");
-  if (!form) return;
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const u = document.getElementById("beta-user").value.trim();
-    const p = document.getElementById("beta-pass").value;
-
-    if (u === "admin" && p === "admin") {
-      sessionStorage.setItem("budaner_0km_auth", "true");
-      checkBetaAuth();
-    } else {
-      err.textContent = "Usuario o contraseña incorrectos (admin / admin).";
-      err.classList.remove("hidden");
-    }
-  });
-}
-
-// ==========================================
-// 2. RENDER DE GRILLA 0KM (ESTUDIO LIMPIO)
+// 1. RENDER DE GRILLA 0KM (ESTUDIO LIMPIO)
 // ==========================================
 function getFallbackSvgForCar(vehicle, colorHex) {
   if (typeof getCarStudioSvg === "function") {
@@ -458,11 +421,9 @@ function updateWhatsAppLink() {
 }
 
 // ==========================================
-// 4. INICIALIZACIÓN
+// 3. INICIALIZACIÓN
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-  checkBetaAuth();
-  setupAuthEvents();
   setupBrandTabs();
   renderZeroCatalog();
 
